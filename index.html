@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <!-- يخلي الموقع يتكيف مع كل أحجام الشاشات (موبايل - تابلت - لابتوب) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Phoenix ·Donate & Trade</title>
+    <!-- فونتس وأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        /* كل العناصر نبدأ بصفر */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* متغيرات الألوان للوضع الفاتح */
+        :root {
+            --bg: #f9fafc;
+            --surface: #ffffff;
+            --text-primary: #1e1e2f;
+            --text-secondary: #4a4a5e;
+            --accent-1: #ff8a4c;   /* البرتقالي الأساسي */
+            --accent-2: #ff6b2b;   /* برتقالي غامق */
+            --gradient: linear-gradient(135deg, #ff8a4c, #ff4d4d);
+            --card-bg: #ffffff;
+            --border: #eaeef2;
+            --shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.05);
+            --glow: rgba(255, 110, 64, 0.4);
+            --navbar-bg: rgba(255, 255, 255, 0.8);
+            --footer-bg: #1e1e2f;
+            --footer-text: #f0f0fa;
+            /* تدرج مخصص للأسطر: من الأسود إلى البرتقالي */
+            --gradient-heading: linear-gradient(145deg, #000000, #ff6b2b, #ff8a4c);
+        }
+
+        /* متغيرات الألوان للوضع الداكن */
+        body.dark {
+            --bg: #12121a;
+            --surface: #1e1e2a;
+            --text-primary: #f0f0fa;
+            --text-secondary: #b0b0c0;
+            --accent-1: #ff9f6e;
+            --accent-2: #ff7b3f;
+            --gradient: linear-gradient(135deg, #ff9f6e, #ff5e5e);
+            --card-bg: #252533;
+            --border: #333344;
+            --shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.7);
+            --glow: rgba(255, 140, 80, 0.6);
+            --navbar-bg: rgba(30, 30, 42, 0.9);
+            --footer-bg: #0b0b12;
+            --footer-text: #ddddff;
+            --gradient-heading: linear-gradient(145deg, #111111, #ff7b3f, #ff9f6e);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.2s;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* أنميشن خفيف للخلفية (دوائر متحركة) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(circle at 10% 30%, rgba(255, 140, 64, 0.03) 0%, transparent 25%),
+                              radial-gradient(circle at 90% 70%, rgba(255, 100, 100, 0.03) 0%, transparent 30%);
+            pointer-events: none;
+            z-index: -1;
+            animation: float 25s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(1%, 1.5%) scale(1.02); }
+            66% { transform: translate(-1%, -0.5%) scale(0.98); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        /* الحاوية الرئيسية بتتوسط المحتوى */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* ========== شريط التنقل (NAVBAR) ========== */
+        nav {
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(12px);
+            background: var(--navbar-bg);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* اللوجو والاسم */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        /* هنا حطي صورة اللوجو بتاعتك (عدلي اسم الملف) */
+        .logo-area img {
+            height: 40px;          /* عدلي الارتفاع حسب ما تحبي */
+            width: auto;
+            border-radius: 8px;
+        }
+        .logo-text h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+        .logo-text span {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            display: block;
+        }
+
+        /* روابط الديسكتوب (بتختفي على الموبايل) */
+        .nav-links {
+            display: none;
+            gap: 1.5rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: var(--accent-1);
+        }
+        /* رابط App مميز بالبرتقالي */
+        .nav-links .app-link {
+            font-weight: 700;
+            color: var(--accent-1);
+            text-shadow: 0 0 5px var(--glow);
+        }
+        /* نفس الرابط يظهر على الموبايل جنب الهامبورجر */
+        .app-link-mobile {
+            font-weight: 700;
+            color: var(--accent-1);
+            font-size: 0.9rem;
+            margin-left: auto;
+            margin-right: 0.5rem;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .nav-icon {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .nav-icon:hover {
+            color: var(--accent-1);
+            transform: scale(1.05);
+        }
+        .sign-in-btn {
+            background: transparent;
+            border: 1px solid var(--accent-1);
+            color: var(--accent-1);
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .sign-in-btn:hover {
+            background: var(--accent-1);
+            color: white;
+            box-shadow: 0 0 15px var(--glow);
+        }
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .hamburger {
+            display: block;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            margin-left: 0.5rem;
+        }
+
+        /* القائمة الجانبية (سايدبار) اللي بتظهر على الموبايل */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 250px;
+            height: 100vh;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 2rem 1rem;
+            transition: left 0.3s ease;
+            z-index: 200;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        .sidebar.open { left: 0; }
+        .sidebar .close-btn {
+            text-align: right;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .sidebar ul { list-style: none; }
+        .sidebar li { margin-bottom: 1.2rem; }
+        .sidebar a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 1.1rem;
+            display: block;
+            padding: 0.5rem 0;
+        }
+        .sidebar a:hover { color: var(--accent-1); }
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 150;
+            display: none;
+        }
+        .overlay.active { display: block; }
+
+        /* ========== القسم الرئيسي العلوي (HERO) ========== */
+        .hero {
+            padding: 2.5rem 0 1.5rem;
+            text-align: center;
+        }
+        /* السطر الأول أسود خالص */
+        .hero h1 .line1 {
+            display: block;
+            color: #000000; /* أسود خالص */
+            font-size: inherit;
+            font-weight: inherit;
+        }
+        body.dark .hero h1 .line1 {
+            color: #ffffff; /* في الوضع الداكن يكون أبيض */
+        }
+        /* السطر الثاني والثالث عليهما التدرج */
+        .hero h1 .line2,
+        .hero h1 .line3 {
+            display: block;
+            background: var(--gradient-heading);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-glow, .btn-outline-glow {
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .btn-glow {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 14px var(--glow);
+        }
+        .btn-outline-glow {
+            background: transparent;
+            border: 2px solid var(--accent-1);
+            color: var(--accent-1);
+        }
+
+        /* ========== بطاقات الإحصائيات ========== */
+        .stats-grid {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            text-align: center;
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 1rem 1.2rem;
+            min-width: 130px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .stat-note {
+            font-size: 0.7rem;
+            color: var(--accent-1);
+            margin-top: 0.2rem;
+        }
+
+        /* ========== عناوين الأقسام ========== */
+        .section-title {
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            font-weight: 600;
+        }
+        .section-title span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ========== الفلاتر الأفقية (Categories, Condition, Price Range) ========== */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: var(--surface);
+            padding: 1.2rem 1.5rem;
+            border-radius: 60px;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border);
+            align-items: center;
+        }
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .filter-group label {
+            font-weight: 600;
+            color: var(--accent-1);
+            white-space: nowrap;
+        }
+        .filter-group select {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            color: var(--text-primary);
+        }
+        /* جعل Price Range كمجموعة منسدلة مثل الآخرين */
+        .filter-group.price-group {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .filter-group.price-group label {
+            white-space: nowrap;
+        }
+
+        /* ========== شبكة المنتجات ========== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-1);
+        }
+        /* هنا حطي صورة المنتج (أيقونة مؤقتة) */
+        .product-img {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(145deg, #ffdab9, #ffe4cd);
+            border-radius: 14px;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b95b1d;
+            font-size: 2rem;
+        }
+        .product-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .product-user {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin: 0.3rem 0;
+        }
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+        .product-value {
+            font-weight: 700;
+            color: var(--accent-2);
+            font-size: 1rem;
+        }
+        .trade-btn {
+            background: var(--gradient);
+            border: none;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px var(--glow);
+        }
+        .trade-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ========== أقسام التبرع والبيع ========== */
+        .dual-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .dual-card {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+        .dual-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ========== شهادات المجتمع ========== */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .testimonial {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+        .stars {
+            color: #ffb83b;
+            margin: 0.8rem 0 0.3rem;
+        }
+
+        /* ========== مميزات المنصة (شبكة) ========== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .feature-item {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .feature-icon {
+            font-size: 2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .feature-item h3 {
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+        .feature-item p {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        /* ========== قسم تحميل التطبيق ========== */
+        .app-download {
+            background: var(--surface);
+            border-radius: 30px;
+            padding: 2rem 1.5rem;
+            border: 1px solid var(--border);
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .app-download h2 {
+            font-size: 1.8rem;
+        }
+        .app-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+        .store-btn {
+            background: #1e1e2f;
+            color: white;
+            padding: 0.8rem;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* ========== فوتر (تذييل) ========== */
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 2rem 1.5rem 1rem;
+            margin-top: 3rem;
+            border-radius: 30px 30px 0 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.8rem;
+        }
+        .footer-col h4 {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        .footer-col a, .footer-col p {
+            color: #bdbddb;
+            text-decoration: none;
+            display: block;
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+        .footer-col a:hover {
+            color: #ffa56e;
+        }
+        .newsletter input {
+            padding: 0.7rem 1rem;
+            border-radius: 50px;
+            border: none;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #334;
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+        }
+
+        /* ========== النافذة المنبثقة (مودال) ========== */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-content {
+            background: var(--surface);
+            padding: 2.2rem 2rem;
+            border-radius: 40px;
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+        .modal-content i {
+            font-size: 3.5rem;
+            color: var(--accent-1);
+            margin-bottom: 1rem;
+        }
+        .modal-content p {
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .modal-btn {
+            background: var(--gradient);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            min-width: 140px;
+        }
+        .modal-btn.outline {
+            background: transparent;
+            border: 2px solid var(--accent-1);
+            color: var(--accent-1);
+        }
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ========== شات بوت (فقاعة المحادثة) ========== */
+        .chatbot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+        }
+        .chat-circle {
+            background: var(--gradient);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 20px var(--glow);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .chat-circle:hover {
+            transform: scale(1.1);
+        }
+        .chat-box {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 280px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 1.2rem;
+            display: none;
+            box-shadow: var(--shadow);
+        }
+        .chat-box.show {
+            display: block;
+        }
+        .chat-messages {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        .chat-message {
+            background: var(--bg);
+            padding: 0.5rem;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+        }
+        .chat-message.bot {
+            background: var(--accent-1);
+            color: white;
+        }
+        .chat-box textarea {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 0.7rem;
+            color: var(--text-primary);
+            resize: none;
+            font-size: 0.9rem;
+        }
+        .chat-box button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            width: 100%;
+        }
+
+        /* ضبط المسافة للروابط الداخلية عشان الـ navbar ما يغطيش المحتوى */
+        section, .filter-bar, .app-download, #donate, #sell, #market {
+            scroll-margin-top: 70px;
+        }
+
+        /* ========== تحسينات للشاشات الكبيرة (تابلت فأكبر) ========== */
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 2rem;
+            }
+            nav {
+                padding: 0.8rem 2rem;
+            }
+            .logo-area img {
+                height: 52px;
+            }
+            .logo-text h2 {
+                font-size: 1.5rem;
+            }
+            .logo-text span {
+                font-size: 0.8rem;
+            }
+            .nav-links {
+                display: flex;
+            }
+            .app-link-mobile {
+                display: none;
+            }
+            .hamburger {
+                display: none;
+            }
+            .sidebar, .overlay {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .stats-grid {
+                gap: 2rem;
+            }
+            .stat-item {
+                min-width: 160px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 2rem;
+            }
+            .dual-section {
+                flex-direction: row;
+            }
+            .testimonial-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .features-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .app-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== شريط التنقل (يحتوي على اللوجو والروابط) ========== -->
+    <nav>
+        <div class="logo-area">
+            <!-- هنا ضعي صورة اللوجو (عدلي اسم الملف) -->
+            <img src="photo_2026-02-17_19-01-20.jpg" alt="Phoenix Logo">
+            <div class="logo-text">
+                <h2>Phoenix</h2>
+                <span>donate & trade</span>
+            </div>
+        </div>
+        <!-- رابط الـ App يظهر فقط على الموبايل -->
+        <a href="#app-download" class="app-link-mobile">App</a>
+        <!-- روابط الديسكتوب -->
+        <div class="nav-links">
+            <a href="#market">Market</a>
+            <a href="#donate">Donate</a>
+            <a href="#sell">Sell</a>
+            <a href="#categories">Categories</a>
+            <a href="#app-download" class="app-link">App</a>
+        </div>
+        <div class="nav-right">
+            <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+            <i class="fas fa-bell nav-icon"></i>
+            <i class="fas fa-comment-dots nav-icon"></i>
+            <a href="sign.html" class="sign-in-btn">Sign In</a>
+            <span class="hamburger" id="hamburger">☰</span>
+        </div>
+    </nav>
+
+    <!-- ========== القائمة الجانبية (للموبايل) ========== -->
+    <div class="sidebar" id="sidebar">
+        <div class="close-btn" id="closeSidebar">✕</div>
+        <ul>
+            <li><a href="#market">Market</a></li>
+            <li><a href="#donate">Donate</a></li>
+            <li><a href="#sell">Sell</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#app-download">App</a></li>
+            <li><a href="sign.html">Sign In</a></li>
+        </ul>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ========== المحتوى الرئيسي ========== -->
+    <main class="container">
+        <!-- ===== القسم العلوي (HERO) مع النص الرئيسي مقسم لثلاثة أسطر وتدرج الألوان حسب الرغبة ===== -->
+        <section class="hero" id="hero">
+            <h1>
+                <span class="line1">Give your items a second life —</span>
+                <span class="line2">donate what you no longer need, trade</span>
+                <span class="line3">for what you love, and rise together.</span>
+            </h1>
+            <p>Join a community that gives items new life. Every exchange matters.</p>
+            <div class="hero-buttons">
+                <button class="btn-glow" onclick="window.location.href='#market'">Start Trading</button>
+                <button class="btn-outline-glow">Learn More</button>
+            </div>
+        </section>
+
+        <!-- ===== بطاقات الإحصائيات ===== -->
+        <div class="stats-grid">
+            <div class="stat-item"><span class="stat-number">2M+</span><div class="stat-label">Active Users</div></div>
+            <div class="stat-item"><span class="stat-number">10M+</span><div class="stat-label">Trades</div></div>
+            <div class="stat-item"><span class="stat-number">99.9%</span><div class="stat-label">Satisfaction</div></div>
+        </div>
+
+        <!-- ===== الفلاتر الأفقية (Categories, Condition, Price Range) ===== -->
+        <div class="filter-bar" id="categories">
+            <div class="filter-group">
+                <label><i class="fas fa-tag"></i> Category</label>
+                <select id="categorySelect">
+                    <option value="all">All</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="home">Home</option>
+                    <option value="sports">Sports</option>
+                    <option value="books">Books</option>
+                    <option value="toys">Toys</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-check-circle"></i> Condition</label>
+                <select id="conditionSelect">
+                    <option value="all">All</option>
+                    <option value="new">New</option>
+                    <option value="like-new">Like New</option>
+                    <option value="good">Good</option>
+                    <option value="fair">Fair</option>
+                </select>
+            </div>
+            <div class="filter-group price-group">
+                <label><i class="fas fa-dollar-sign"></i> Price Range</label>
+                <select id="priceSelect">
+                    <option value="all">All</option>
+                    <option value="under50">Under $50</option>
+                    <option value="50-200">$50 - $200</option>
+                    <option value="200-500">$200 - $500</option>
+                    <option value="500plus">$500+</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ===== منطقة المنتجات (Market) ===== -->
+        <section id="market">
+            <h2 class="section-title">Featured <span>products</span></h2>
+            <div class="product-grid" id="productGrid">
+                <!-- هنا هتظهر المنتجات عبر JavaScript -->
+            </div>
+        </section>
+
+        <!-- ===== أقسام التبرع والبيع (Donate & Sell) ===== -->
+        <div class="dual-section" id="donate">
+            <div class="dual-card">
+                <h3>🚀 Donate items</h3>
+                <p>Give belongings a new home. Zero cost, maximum impact.</p>
+                <div style="margin-top:1rem;">
+                    <button class="btn-glow" onclick="showLoginModal()">Start Donating</button>
+                </div>
+            </div>
+            <div class="dual-card" id="sell">
+                <h3>🏷️ Items for sale</h3>
+                <p>Quality pre-loved items at fair prices.</p>
+                <div style="margin-top:1rem;">
+                    <button class="btn-outline-glow" onclick="showLoginModal()">Start Selling</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== شهادات المجتمع ===== -->
+        <h2 class="section-title">What Our <span>Community Says</span></h2>
+        <div class="testimonial-grid">
+            <div class="testimonial"><i class="fas fa-quote-left" style="color: var(--accent-1);"></i><p>"I exchanged my old laptop for a bike. Amazing platform!"</p><div class="stars">★★★★★</div><strong>Sarah Johnson</strong></div>
+            <div class="testimonial"><i class="fas fa-quote-left" style="color: var(--accent-1);"></i><p>"Simple and useful for everyone. I've donated books, sold furniture."</p><div class="stars">★★★★★</div><strong>Michael Chen</strong></div>
+            <div class="testimonial"><i class="fas fa-quote-left" style="color: var(--accent-1);"></i><p>"Helping the environment while helping people."</p><div class="stars">★★★★★</div><strong>Emma Williams</strong></div>
+        </div>
+
+        <!-- ===== مميزات المنصة ===== -->
+        <h2 class="section-title">Why Choose <span>Phoenix?</span></h2>
+        <div class="features-grid">
+            <div class="feature-item"><div class="feature-icon"><i class="fas fa-recycle"></i></div><h3>Sustainable</h3><p>Reduce waste</p></div>
+            <div class="feature-item"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><h3>Safe</h3><p>Verified profiles</p></div>
+            <div class="feature-item"><div class="feature-icon"><i class="fas fa-magic"></i></div><h3>Easy matching</h3><p>Smart algo</p></div>
+            <div class="feature-item"><div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div><h3>Nearby</h3><p>Local pickup</p></div>
+            <div class="feature-item"><div class="feature-icon"><i class="fas fa-comment-dots"></i></div><h3>Chat</h3><p>Direct messaging</p></div>
+            <div class="feature-item"><div class="feature-icon"><i class="fas fa-badge-check"></i></div><h3>Trust</h3><p>Badges & ratings</p></div>
+            <div class="feature-item"><div class="feature-icon"><i class="fas fa-hand-holding-heart"></i></div><h3>Donation impact</h3><p>Track goodwill</p></div>
+            <div class="feature-item"><div class="feature-icon"><i class="fas fa-bolt"></i></div><h3>Fast listing</h3><p>Post in seconds</p></div>
+        </div>
+
+        <!-- ===== قسم تحميل التطبيق ===== -->
+        <div class="app-download" id="app-download">
+            <div><h2>Take Phoenix with you anywhere</h2><p>Fast & Easy · Real-time Chat · Location-based</p></div>
+            <div class="app-buttons"><span class="store-btn"><i class="fab fa-apple"></i> App Store</span><span class="store-btn"><i class="fab fa-google-play"></i> Google Play</span></div>
+        </div>
+    </main>
+
+    <!-- ========== التذييل (Footer) ========== -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Phoenix</h4><p>Reborn from the ordinary.</p><p>© 2025</p></div>
+            <div class="footer-col"><h4>Quick Links</h4><a href="#market">Market</a><a href="#donate">Donate</a><a href="#sell">Sell</a><a href="#categories">Categories</a><a href="#app-download">App</a></div>
+            <div class="footer-col"><h4>Support</h4><a href="#">Help Center</a><a href="#">Contact</a><a href="#">FAQs</a></div>
+            <div class="footer-col newsletter"><h4>Stay updated</h4><input type="email" placeholder="Your email"><button class="btn-glow" style="margin-top:0.5rem; padding:0.5rem 1rem;">Subscribe</button></div>
+        </div>
+        <div class="copyright">San Francisco, CA · Terms · Privacy</div>
+    </footer>
+
+    <!-- ========== النافذة المنبثقة (تظهر عند الضغط على أي زر يتطلب تسجيل الدخول) ========== -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <i class="fas fa-lock"></i>
+            <p>You need to sign in first to continue. Please log in or create an account.</p>
+            <div class="modal-buttons">
+                <a href="sign.html" class="modal-btn">Sign In</a>
+                <a href="create-account.html" class="modal-btn outline">Create Account</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== شات بوت (فقاعة الدردشة) ========== -->
+    <div class="chatbot">
+        <div class="chat-circle" id="chatIcon"><i class="fas fa-comment"></i></div>
+        <div class="chat-box" id="chatBox">
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message bot">👋 Hi! How can I help you today?</div>
+            </div>
+            <textarea id="chatInput" placeholder="Type your message..." rows="2"></textarea>
+            <button id="sendChat">Send</button>
+        </div>
+    </div>
+
+    <!-- ========== كود الجافاسكريبت (الوظائف التفاعلية) ========== -->
+    <script>
+        // ---------- بيانات المنتجات التجريبية ----------
+        // هنا حطي صور المنتجات المناسبة (الأيقونات مؤقتة)
+        const products = [
+            { id:1, title:'MacBook Pro 16" M3 Max', category:'electronics', condition:'new', price:2499, type:'sale', icon:'fa-laptop', user:'Apple' },
+            { id:2, title:'Sony WH-1000XM5', category:'electronics', condition:'like-new', price:299, type:'sale', icon:'fa-headphones', user:'Sony' },
+            { id:3, title:'Canon EOS R6 II', category:'electronics', condition:'good', price:2199, type:'sale', icon:'fa-camera', user:'Canon' },
+            { id:4, title:'Winter Coat', category:'fashion', condition:'like-new', price:0, type:'donation', icon:'fa-tshirt', user:'Free' },
+            { id:5, title:'Kids\' Bicycle', category:'sports', condition:'fair', price:0, type:'donation', icon:'fa-bicycle', user:'Free' },
+            { id:6, title:'Smartphone', category:'electronics', condition:'good', price:180, type:'sale', icon:'fa-mobile-alt', user:'For sale' },
+            { id:7, title:'Gaming Chair', category:'home', condition:'like-new', price:130, type:'sale', icon:'fa-chair', user:'For sale' },
+            { id:8, title:'Espresso Machine', category:'home', condition:'good', price:320, type:'sale', icon:'fa-mug-hot', user:'Emma R.' },
+        ];
+
+        // عناصر الصفحة
+        const productGrid = document.getElementById('productGrid');
+        const categorySelect = document.getElementById('categorySelect');
+        const conditionSelect = document.getElementById('conditionSelect');
+        const priceSelect = document.getElementById('priceSelect');
+
+        // كائن الفلاتر
+        let filters = { category: 'all', condition: 'all', price: 'all' };
+
+        // دالة عرض المنتجات حسب الفلاتر
+        function renderProducts() {
+            let filtered = products.filter(p => {
+                if (filters.category !== 'all' && p.category !== filters.category) return false;
+                if (filters.condition !== 'all' && p.condition !== filters.condition) return false;
+                if (filters.price !== 'all') {
+                    if (filters.price === 'under50' && p.price >= 50) return false;
+                    if (filters.price === '50-200' && (p.price < 50 || p.price > 200)) return false;
+                    if (filters.price === '200-500' && (p.price < 200 || p.price > 500)) return false;
+                    if (filters.price === '500plus' && p.price <= 500) return false;
+                }
+                return true;
+            });
+
+            productGrid.innerHTML = filtered.map(p => `
+                <div class="product-card" onclick="showLoginModal()">
+                    <div class="product-img"><i class="fas ${p.icon}"></i></div>
+                    <div class="product-title">${p.title}</div>
+                    <div class="product-user">${p.user} · ${p.price === 0 ? 'Free' : '$' + p.price}</div>
+                    <div class="product-footer">
+                        <span class="product-value">${p.price === 0 ? 'Free' : '$' + p.price}</span>
+                        <button class="trade-btn">${p.type === 'sale' ? 'Buy' : 'Take'}</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // أحداث النقر على عناصر الفلتر
+        categorySelect.addEventListener('change', () => {
+            filters.category = categorySelect.value;
+            renderProducts();
+        });
+
+        conditionSelect.addEventListener('change', () => {
+            filters.condition = conditionSelect.value;
+            renderProducts();
+        });
+
+        priceSelect.addEventListener('change', () => {
+            filters.price = priceSelect.value;
+            renderProducts();
+        });
+
+        // العرض الأولي
+        renderProducts();
+
+        // ---------- تبديل الوضع الداكن / الفاتح ----------
+        const toggle = document.getElementById('themeToggle');
+        const icon = toggle.querySelector('i');
+        toggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            icon.classList.toggle('fa-sun');
+            icon.classList.toggle('fa-moon');
+        });
+
+        // ---------- فتح وإغلاق القائمة الجانبية (الهامبورجر) ----------
+        const hamburger = document.getElementById('hamburger');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const closeBtn = document.getElementById('closeSidebar');
+
+        function openSidebar() { sidebar.classList.add('open'); overlay.classList.add('active'); }
+        function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('active'); }
+        hamburger.addEventListener('click', openSidebar);
+        closeBtn.addEventListener('click', closeSidebar);
+        overlay.addEventListener('click', closeSidebar);
+
+        // ---------- التمرير السلس للروابط الداخلية مع مراعاة ارتفاع الـ navbar ----------
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId !== '#') {
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        const y = targetEl.getBoundingClientRect().top + window.pageYOffset - 70;
+                        window.scrollTo({ top: y, behavior: 'smooth' });
+                    }
+                }
+                closeSidebar(); // قفل السايدبار بعد الضغط على رابط
+            });
+        });
+
+        // ---------- إظهار المودال (تسجيل الدخول) ----------
+        const modal = document.getElementById('loginModal');
+        window.showLoginModal = function() { modal.classList.add('active'); };
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+
+        // ---------- الشات بوت ----------
+        const chatIcon = document.getElementById('chatIcon');
+        const chatBox = document.getElementById('chatBox');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendChat');
+
+        chatIcon.addEventListener('click', () => { chatBox.classList.toggle('show'); });
+
+        function addMessage(text, isUser = false) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'chat-message' + (isUser ? '' : ' bot');
+            msgDiv.textContent = text;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        sendBtn.addEventListener('click', () => {
+            const text = chatInput.value.trim();
+            if (text === '') return;
+            addMessage(text, true);
+            chatInput.value = '';
+            setTimeout(() => addMessage('Thanks! We\'ll reply soon. 😊'), 500);
+        });
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendBtn.click(); }
+        });
+
+        // إغلاق الشات بوكس إذا نقر المستخدم خارجها
+        document.addEventListener('click', (e) => {
+            if (!chatBox.contains(e.target) && !chatIcon.contains(e.target)) chatBox.classList.remove('show');
+        });
+    </script>
+</body>
+</html>
